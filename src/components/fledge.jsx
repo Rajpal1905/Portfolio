@@ -1,14 +1,14 @@
 import React, { useState, useEffect,useRef } from 'react';
-import { Github, Linkedin, Twitter, Mail, ExternalLink, Code, Database, Server, Globe, Zap, Cpu } from 'lucide-react';
+import { Github, Linkedin, MessageCircle, Mail, ExternalLink, Code, Database, Server, Globe, Zap, Cpu } from 'lucide-react';
 import Profile from "../images/profile.jpeg"
-import { Footer } from './common/footer';
+import { Footer } from './common/Footer';
 import { projects } from '../data/projects';
 
 const Portfolio = () => {
   const [typedText, setTypedText] = useState('');
 
   const aboutRef = useRef(null);
-
+  const contactRef = useRef(null)
 
   const [currentRole, setCurrentRole] = useState(0);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -247,7 +247,7 @@ const Portfolio = () => {
 
           <div className="grid md:grid-cols-2 gap-12">
             {/* Contact Form */}
-            <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-8">
+            <div ref = {contactRef} className=" bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-8">
               <div className="space-y-6">
                 <div>
                   <input
@@ -290,22 +290,36 @@ const Portfolio = () => {
               <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-8">
                 <h3 className="text-2xl font-bold mb-6 text-center">Connect With Me</h3>
                 <div className="grid grid-cols-2 gap-4">
-                  <a href="https://www.linkedin.com/in/raj-pal/" className="group flex items-center space-x-3 p-4 bg-gray-800/50 rounded-lg hover:bg-blue-600/20 hover:border-blue-500/50 border border-transparent transition-all">
+                  <a href="https://www.linkedin.com/in/raj-pal/" target='_blank' className="group flex items-center space-x-3 p-4 bg-gray-800/50 rounded-lg hover:bg-blue-600/20 hover:border-blue-500/50 border border-transparent transition-all">
                     <Linkedin className="w-6 h-6 text-blue-400 group-hover:scale-110 transition-transform" />
                     <span className="text-gray-300 group-hover:text-white">LinkedIn</span>
                   </a>
-                  <a href="#" className="group flex items-center space-x-3 p-4 bg-gray-800/50 rounded-lg hover:bg-purple-600/20 hover:border-purple-500/50 border border-transparent transition-all">
+                  <a href="https://www.github.com/Rajpal1905" target='_blank' className="group flex items-center space-x-3 p-4 bg-gray-800/50 rounded-lg hover:bg-purple-600/20 hover:border-purple-500/50 border border-transparent transition-all">
                     <Github className="w-6 h-6 text-purple-400 group-hover:scale-110 transition-transform" />
                     <span className="text-gray-300 group-hover:text-white">GitHub</span>
                   </a>
-                  <a href="#" className="group flex items-center space-x-3 p-4 bg-gray-800/50 rounded-lg hover:bg-blue-400/20 hover:border-blue-400/50 border border-transparent transition-all">
-                    <Twitter className="w-6 h-6 text-blue-400 group-hover:scale-110 transition-transform" />
-                    <span className="text-gray-300 group-hover:text-white">Twitter</span>
-                  </a>
-                  <a href="#" className="group flex items-center space-x-3 p-4 bg-gray-800/50 rounded-lg hover:bg-green-600/20 hover:border-green-500/50 border border-transparent transition-all">
+                  <a 
+                    href="https://wa.me/7973368197" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="group flex items-center space-x-3 p-4 bg-gray-800/50 rounded-lg hover:bg-green-600/20 hover:border-green-500/50 border border-transparent transition-all"
+                  >
+                    <MessageCircle className="w-6 h-6 text-green-400 group-hover:scale-110 transition-transform" />
+                    <span className="text-gray-300 group-hover:text-white">WhatsApp</span>
+                  </a>  
+                  <button className="group flex items-center space-x-3 p-4 bg-gray-800/50 rounded-lg hover:bg-green-600/20 hover:border-green-500/50 border border-transparent transition-all"
+                    onClick={()=>{
+                      contactRef.current?.scrollIntoView({behavior:"smooth" , block : "center"})
+                      contactRef.current.classList.add ("ring-4","ring-purple-500")
+                      setTimeout(()=>{
+                        contactRef.current.classList.remove("ring-4","ring-purple-500")
+                      },1000)
+                    }}                  
+                   
+                  >
                     <Mail className="w-6 h-6 text-green-400 group-hover:scale-110 transition-transform" />
                     <span className="text-gray-300 group-hover:text-white">Email</span>
-                  </a>
+                  </button>
                 </div>
               </div>
 
@@ -332,3 +346,6 @@ const Portfolio = () => {
 };
 
 export default Portfolio;
+
+
+
