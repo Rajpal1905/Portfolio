@@ -1,11 +1,15 @@
-import React, { useState, useEffect,useRef } from 'react';
-import { Github, Linkedin, MessageCircle, Mail, ExternalLink, Code, Database, Server, Globe, Zap, Cpu } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Github, Linkedin, MessageCircle, Mail, ExternalLink, Code, Database, Server, Globe, Zap, Cpu, ArrowRight } from 'lucide-react';
 import Profile from "../images/profile.jpeg"
 import { Footer } from './common/Footer';
 import { projects } from '../data/projects';
+import { useNavigate } from 'react-router-dom';
+import {Helmet} from "react-helmet"
 
 const Portfolio = () => {
+
   const [typedText, setTypedText] = useState('');
+  const navigate = useNavigate()
 
   const aboutRef = useRef(null);
   const contactRef = useRef(null)
@@ -14,10 +18,10 @@ const Portfolio = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
 
-  
+
   const roles = [
     "Full Stack Developer",
-    "MERN Stack Enthusiast", 
+    "MERN Stack Enthusiast",
     "JavaScript Developer",
     "Code Architect",
   ];
@@ -26,7 +30,7 @@ const Portfolio = () => {
   useEffect(() => {
     let timeout;
     const currentText = roles[currentRole];
-    
+
     if (typedText.length < currentText.length) {
       timeout = setTimeout(() => {
         setTypedText(currentText.slice(0, typedText.length + 1));
@@ -69,7 +73,12 @@ const Portfolio = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-black text-white overflow-x-hidden">
+
+    <div className="min-h-screen bg-black text-white overflow-x-hidden pt-8">
+      <Helmet>
+        <title>Raj Porfilio</title>
+        <meta name="description" content="This is the home page" />
+      </Helmet>
       {/* Animated Background */}
       <div className="fixed inset-0 opacity-30">
         <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-blue-900/20 to-teal-900/20"></div>
@@ -86,9 +95,9 @@ const Portfolio = () => {
             <div className="relative">
               <div className="w-48 h-48 rounded-full bg-gradient-to-r from-purple-500 via-blue-500 to-teal-500 p-1 animate-spin-slow">
                 <div className="w-full h-full rounded-full bg-black flex items-center justify-center">
-                  <img 
-                    src={Profile} 
-                    alt="Profile" 
+                  <img
+                    src={Profile}
+                    alt="Profile"
                     className="w-44 h-44 rounded-full object-cover border-4 border-gray-800"
                   />
                 </div>
@@ -116,16 +125,16 @@ const Portfolio = () => {
           </p>
 
           {/* CTA Button */}
-          <button 
-          onClick={handleScrollToAbout}
-          className="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full font-semibold text-lg transition-all duration-300 hover:from-purple-500 hover:to-blue-500 hover:shadow-2xl hover:shadow-purple-500/25 hover:scale-105">
+          <button
+            onClick={handleScrollToAbout}
+            className="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full font-semibold text-lg transition-all duration-300 hover:from-purple-500 hover:to-blue-500 hover:shadow-2xl hover:shadow-purple-500/25 hover:scale-105">
             <span className="relative z-10">Explore My Universe</span>
             <div className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-300"></div>
           </button>
         </div>
 
         {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 animate-bounce">
           <div className="w-6 h-10 border-2 border-gray-400 rounded-full flex justify-center">
             <div className="w-1 h-3 bg-gray-400 rounded-full mt-2 animate-pulse"></div>
           </div>
@@ -133,7 +142,7 @@ const Portfolio = () => {
       </section>
 
       {/* About Section */}
-      <section  ref={aboutRef} className="py-20 px-6 relative">
+      <section ref={aboutRef} className="py-20 px-6 relative">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
@@ -145,15 +154,15 @@ const Portfolio = () => {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <p className="text-lg text-gray-300 leading-relaxed">
-                I'm a passionate Full Stack Developer with an obsession for creating seamless digital experiences. 
+                I'm a passionate Full Stack Developer with an obsession for creating seamless digital experiences.
                 My journey in the MERN ecosystem has led me to build scalable applications that solve real-world problems.
               </p>
               <p className="text-lg text-gray-300 leading-relaxed">
-                From crafting pixel-perfect frontends with React to architecting robust backend systems with Node.js and MongoDB, 
+                From crafting pixel-perfect frontends with React to architecting robust backend systems with Node.js and MongoDB,
                 I love turning ideas into reality. Every project is an opportunity to push boundaries and explore new technologies.
               </p>
               <p className="text-lg text-gray-300 leading-relaxed">
-                When I'm not coding, you'll find me exploring the latest in AI, contributing to open source, 
+                When I'm not coding, you'll find me exploring the latest in AI, contributing to open source,
                 or mentoring aspiring developers in their journey to become tech innovators.
               </p>
             </div>
@@ -184,19 +193,32 @@ const Portfolio = () => {
             <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-teal-500 mx-auto rounded-full"></div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            {projects.map((project, index) => (
+         <div className="text-center mt-4">
+  <button
+    onClick={() => {
+      navigate("/projects")
+    }}
+    className="relative px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full font-semibold text-lg transition-all duration-300 hover:from-purple-500 hover:to-blue-500 hover:shadow-2xl hover:shadow-purple-500/25 hover:scale-105 animate-bounce"
+  >
+    <span className="relative z-10">Go to Projects</span>
+    <ArrowRight className="absolute right-4 top-1/2 transform -translate-y-1/2 translate-x-2 text-white w-6 h-6 animate-pulse" />
+    <div className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-300"></div>
+  </button>
+</div>
+
+          <div className="grid md:grid-cols-2 gap-8"> 
+            {projects.slice(0, 2).map((project, index) => (
               <div key={index} className="group relative">
                 <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl overflow-hidden transition-all duration-500 hover:border-blue-500/50 hover:bg-gray-800/50 hover:scale-[1.02] hover:shadow-2xl hover:shadow-blue-500/10">
                   <div className="relative overflow-hidden">
-                    <img 
-                      src={project.image} 
+                    <img
+                      src={project.image}
                       alt={project.title}
                       className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                   </div>
-                  
+
                   <div className="p-6">
                     <h3 className="text-xl font-bold mb-3 text-white group-hover:text-blue-400 transition-colors">
                       {project.title}
@@ -207,16 +229,16 @@ const Portfolio = () => {
                     <p className="text-sm text-purple-400 mb-6 font-medium">
                       {project.tech}
                     </p>
-                    
+
                     <div className="flex space-x-4">
-                      <a 
+                      <a
                         href={project.github}
                         className="flex items-center space-x-2 px-4 py-2 bg-gray-800 rounded-lg hover:bg-gray-700 transition-colors group/btn"
                       >
                         <Github className="w-4 h-4 group-hover/btn:text-purple-400 transition-colors" />
                         <span className="text-sm">GitHub</span>
                       </a>
-                      <a 
+                      <a
                         href={project.live}
                         className="flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg hover:from-blue-500 hover:to-purple-500 transition-all"
                       >
@@ -230,10 +252,15 @@ const Portfolio = () => {
             ))}
           </div>
         </div>
+
+
+
+
+
       </section>
 
       {/* Contact Section */}
-      <section className="py-20 px-6 relative">
+      <section className="py-16 px-6 relative">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-teal-400 to-purple-400 bg-clip-text text-transparent">
@@ -247,14 +274,14 @@ const Portfolio = () => {
 
           <div className="grid md:grid-cols-2 gap-12">
             {/* Contact Form */}
-            <div ref = {contactRef} className=" bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-8">
+            <div ref={contactRef} className=" bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-8">
               <div className="space-y-6">
                 <div>
                   <input
                     type="text"
                     placeholder="Your Name"
                     value={formData.name}
-                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-lg focus:border-purple-500 focus:outline-none transition-colors text-white placeholder-gray-400"
                   />
                 </div>
@@ -263,7 +290,7 @@ const Portfolio = () => {
                     type="email"
                     placeholder="Your Email"
                     value={formData.email}
-                    onChange={(e) => setFormData({...formData, email: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-lg focus:border-purple-500 focus:outline-none transition-colors text-white placeholder-gray-400"
                   />
                 </div>
@@ -272,7 +299,7 @@ const Portfolio = () => {
                     placeholder="Your Message"
                     rows={5}
                     value={formData.message}
-                    onChange={(e) => setFormData({...formData, message: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-lg focus:border-purple-500 focus:outline-none transition-colors text-white placeholder-gray-400 resize-none"
                   ></textarea>
                 </div>
@@ -298,24 +325,24 @@ const Portfolio = () => {
                     <Github className="w-6 h-6 text-purple-400 group-hover:scale-110 transition-transform" />
                     <span className="text-gray-300 group-hover:text-white">GitHub</span>
                   </a>
-                  <a 
-                    href="https://wa.me/7973368197" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
+                  <a
+                    href="https://wa.me/7973368197"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="group flex items-center space-x-3 p-4 bg-gray-800/50 rounded-lg hover:bg-green-600/20 hover:border-green-500/50 border border-transparent transition-all"
                   >
                     <MessageCircle className="w-6 h-6 text-green-400 group-hover:scale-110 transition-transform" />
                     <span className="text-gray-300 group-hover:text-white">WhatsApp</span>
-                  </a>  
+                  </a>
                   <button className="group flex items-center space-x-3 p-4 bg-gray-800/50 rounded-lg hover:bg-green-600/20 hover:border-green-500/50 border border-transparent transition-all"
-                    onClick={()=>{
-                      contactRef.current?.scrollIntoView({behavior:"smooth" , block : "center"})
-                      contactRef.current.classList.add ("ring-4","ring-purple-500")
-                      setTimeout(()=>{
-                        contactRef.current.classList.remove("ring-4","ring-purple-500")
-                      },1000)
-                    }}                  
-                   
+                    onClick={() => {
+                      contactRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
+                      contactRef.current.classList.add("ring-4", "ring-purple-500")
+                      setTimeout(() => {
+                        contactRef.current.classList.remove("ring-4", "ring-purple-500")
+                      }, 1000)
+                    }}
+
                   >
                     <Mail className="w-6 h-6 text-green-400 group-hover:scale-110 transition-transform" />
                     <span className="text-gray-300 group-hover:text-white">Email</span>
@@ -339,7 +366,7 @@ const Portfolio = () => {
       </section>
 
       {/* Footer */}
-            <Footer/>
+      <Footer />
 
     </div>
   );

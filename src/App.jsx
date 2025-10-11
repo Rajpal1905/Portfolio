@@ -1,14 +1,21 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
 import Portfolio from './components/fledge'
+import Navbar from './components/common/Navbar'
+import { Route, Routes } from 'react-router-dom'
+import Projects from './components/Core/ProjcectList'
 
 function App() {
 
   return (
     <div>
-      <Portfolio/>
+      <Navbar/>
+      <Routes>
+
+      <Route path='/' element = {<Portfolio/>}/>
+        
+        <Route path='/projects' element = {<Projects/>} />
+   
+
+      </Routes>
     </div>
   )
 }
